@@ -164,22 +164,17 @@ export default function PreWeddingSection() {
       className="py-20 sm:py-24 bg-gray-50/70 dark:bg-zinc-900/40 border-t border-gray-200 dark:border-zinc-800 overflow-hidden"
     >
       <div className="max-w-6xl mx-auto px-4">
-        {/* Header */}
+        {/* Divisor minimalista com ícone de câmera */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 15 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="text-center max-w-3xl mx-auto mb-12 space-y-4"
+          className="flex items-center justify-center gap-3 mb-10"
         >
-          <h2 className="text-3xl md:text-5xl font-serif text-[var(--foreground)] font-medium">
-            Nosso Ensaio
-          </h2>
-          <div className="flex items-center justify-center gap-3">
-            <div className="w-16 h-[1px] bg-gray-300 dark:bg-zinc-700" />
-            <Camera className="w-5 h-5 text-gray-400 dark:text-zinc-500" />
-            <div className="w-16 h-[1px] bg-gray-300 dark:bg-zinc-700" />
-          </div>
+          <div className="w-16 h-[1px] bg-gray-300 dark:bg-zinc-700" />
+          <Camera className="w-5 h-5 text-gray-400 dark:text-zinc-500" />
+          <div className="w-16 h-[1px] bg-gray-300 dark:bg-zinc-700" />
         </motion.div>
 
         {/* 1. VERSÃO CELULAR: Carrossel suave na ordem exata (1 a 8) */}
