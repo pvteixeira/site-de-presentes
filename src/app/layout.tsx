@@ -30,9 +30,11 @@ export const metadata: Metadata = {
   title: "Aline e Klécio - Lista de Presentes",
   description: "Agradecemos por fazer parte do nosso sonho. Contribua com nossa lista de presentes.",
   icons: {
-    icon: "/img/LOGO_MARCA.png",
-    shortcut: "/img/LOGO_MARCA.png",
-    apple: "/img/LOGO_MARCA.png",
+    icon: [
+      { url: "/favicon-round.png", type: "image/png", sizes: "512x512" },
+    ],
+    shortcut: "/favicon-round.png",
+    apple: "/favicon-round.png",
   },
   other: {
     'color-scheme': 'light',
