@@ -8,6 +8,7 @@ import WeddingDetails from "./components/WeddingDetails";
 import GuestbookSection from "./components/GuestbookSection";
 import GiftList from "./components/GiftList";
 import GallerySection from "./components/GallerySection";
+import PreWeddingSection from "./components/PreWeddingSection";
 import RsvpSection from "./components/RsvpSection";
 
 export default function Home() {
@@ -79,6 +80,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* 4.1 Nosso Ensaio (Pré-Wedding) */}
+      <PreWeddingSection />
 
       {/* 5. Local da Cerimônia e Recepção */}
       <WeddingDetails />

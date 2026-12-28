@@ -143,46 +143,6 @@ const GALLERY_IMAGES: GalleryImage[] = [
     category: 'casal',
     objectPosition: 'object-center'
   },
-  {
-    id: 17,
-    src: '/img/Galeria/pre-wedding-01.jpg',
-    title: 'Ensaio ao Pôr do Sol',
-    subtitle: 'Carinho e sintonia sob a luz dourada',
-    category: 'casal',
-    objectPosition: 'object-[50%_25%]'
-  },
-  {
-    id: 18,
-    src: '/img/Galeria/pre-wedding-02.jpg',
-    title: 'Olhares de Amor',
-    subtitle: 'De mãos dadas rumo ao grande dia',
-    category: 'casal',
-    objectPosition: 'object-center'
-  },
-  {
-    id: 19,
-    src: '/img/Galeria/pre-wedding-03.jpg',
-    title: 'Caminhada à Beira-Mar',
-    subtitle: 'Amor atemporal em preto e branco',
-    category: 'casal',
-    objectPosition: 'object-center'
-  },
-  {
-    id: 20,
-    src: '/img/Galeria/pre-wedding-04.jpg',
-    title: 'Entardecer na Praia',
-    subtitle: 'Sob o céu do pôr do sol e a lua',
-    category: 'casal',
-    objectPosition: 'object-[43%_60%]'
-  },
-  {
-    id: 21,
-    src: '/img/Galeria/pre-wedding-05.jpg',
-    title: 'Passos Juntos',
-    subtitle: 'Leveza e alegria diante do mar',
-    category: 'casal',
-    objectPosition: 'object-center'
-  },
 ];
 
 const CATEGORIES = [
