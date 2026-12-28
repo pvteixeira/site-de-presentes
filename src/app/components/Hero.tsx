@@ -1,75 +1,87 @@
 'use client';
 
+import Image from 'next/image';
 import { motion } from 'framer-motion';
 
 export default function Hero() {
   return (
-    <section id="inicio" className="relative min-h-[100svh] flex flex-col items-center justify-center pt-24 pb-16 overflow-hidden bg-white text-[var(--foreground)]">
-      {/* Background subtle luxury gradient overlay */}
-      <div className="absolute inset-0 bg-gradient-to-b from-gray-50/80 via-white to-gray-50/50 pointer-events-none z-0"></div>
+    <section
+      id="inicio"
+      className="relative min-h-[100svh] flex flex-col items-center justify-between pt-20 sm:pt-24 pb-6 sm:pb-8 overflow-hidden bg-slate-100 text-[var(--foreground)]"
+    >
+      {/* Foto de fundo Pre-Wedding em tela cheia */}
+      <Image
+        src="/img/Galeria/pre-wedding-03.jpg"
+        alt="Aline e Klécio à beira-mar"
+        fill
+        priority
+        quality={90}
+        sizes="100vw"
+        className="object-cover object-center md:object-[50%_46%] select-none pointer-events-none z-0"
+      />
 
-      <div className="z-10 text-center px-4 max-w-4xl w-full flex flex-col items-center my-auto">
-        {/* Monogram Logo Emblem with silver border */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1, delay: 0.1 }}
-          className="mb-4 sm:mb-6 p-1.5 rounded-full border border-gray-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 shadow-md flex items-center justify-center overflow-hidden"
-        >
-          <img
-            src="/img/LOGO_MARCA.png"
-            alt="Logo Marca Aline e Klécio"
-            className="w-20 h-20 sm:w-24 sm:h-24 md:w-32 md:h-32 object-contain rounded-full"
-          />
-        </motion.div>
+      {/* Véu editorial suave: garante leitura no topo e na base mantendo o casal nítido no centro */}
+      <div className="absolute inset-0 bg-gradient-to-b from-white/75 via-white/15 md:via-white/35 to-white/80 pointer-events-none z-[1]" />
 
+      {/* Espaçador superior apenas no computador para centralizar os nomes no meio da tela */}
+      <div className="hidden md:block md:flex-1" aria-hidden="true" />
+
+      {/* Bloco de Nomes e Data: no topo no celular e centralizado no meio no computador */}
+      <div className="relative z-10 text-center px-4 max-w-4xl w-full flex flex-col items-center pt-4 sm:pt-6 md:pt-0">
         <motion.h1
-          className="text-5xl sm:text-7xl md:text-8xl lg:text-9xl mb-3 sm:mb-4 font-signature font-normal tracking-normal py-1 sm:py-2 leading-tight bg-gradient-to-r from-slate-800 via-slate-600 to-slate-800 dark:from-slate-100 dark:via-gray-300 dark:to-slate-300 bg-clip-text text-transparent drop-shadow-sm"
+          className="text-5xl sm:text-7xl md:text-8xl lg:text-9xl mb-2 sm:mb-3 font-signature font-normal tracking-normal py-1 leading-tight text-slate-900 drop-shadow-[0_2px_12px_rgba(255,255,255,0.85)]"
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.2, delay: 0.4 }}
+          transition={{ duration: 1.2, delay: 0.2 }}
         >
           Aline e Klécio
         </motion.h1>
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.6 }}
+          transition={{ duration: 1, delay: 0.45 }}
         >
-          <p className="text-gray-500 dark:text-gray-400 uppercase tracking-[0.2em] sm:tracking-[0.25em] text-[11px] sm:text-xs md:text-sm mb-6 sm:mb-8 font-sans font-light">
+          <p className="text-slate-700 uppercase tracking-[0.22em] sm:tracking-[0.28em] text-[11px] sm:text-xs md:text-sm font-sans font-medium drop-shadow-[0_1px_6px_rgba(255,255,255,0.9)]">
             09 de janeiro de 2027
           </p>
         </motion.div>
+      </div>
 
+      {/* Área central livre no celular; no computador equilibra com o espaçador superior */}
+      <div className="flex-1 min-h-[220px] sm:min-h-[260px] md:min-h-0" aria-hidden="true" />
+
+      {/* Bloco Inferior: Botão Lista de Presentes e Indicador Deslize */}
+      <div className="relative z-10 flex flex-col items-center gap-5 sm:gap-6 px-4">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.8 }}
-          className="flex flex-col items-center"
+          transition={{ duration: 1, delay: 0.7 }}
         >
           <button
             onClick={() => {
               document.getElementById('lista-presentes')?.scrollIntoView({ behavior: 'smooth' });
             }}
-            className="group relative inline-flex items-center justify-center px-6 sm:px-8 py-3.5 sm:py-4 font-sans font-semibold tracking-wider transition-all duration-300 ease-in-out transform bg-gradient-to-r from-slate-300 via-gray-100 to-slate-300 hover:from-slate-400 hover:via-gray-200 hover:to-slate-400 dark:from-zinc-700 dark:via-zinc-600 dark:to-zinc-700 dark:hover:from-zinc-600 dark:hover:to-zinc-600 text-slate-900 dark:text-slate-100 rounded-xl hover:scale-[1.02] border border-slate-400/80 dark:border-zinc-500 shadow-md hover:shadow-lg overflow-hidden cursor-pointer uppercase text-[11px] sm:text-xs"
+            className="group relative inline-flex items-center justify-center px-7 sm:px-9 py-3.5 sm:py-4 font-sans font-semibold tracking-wider transition-all duration-300 ease-in-out transform bg-white/85 hover:bg-white text-slate-900 rounded-xl hover:scale-[1.02] border border-slate-300/90 shadow-lg hover:shadow-xl backdrop-blur-md overflow-hidden cursor-pointer uppercase text-[11px] sm:text-xs"
           >
             <span className="relative z-10">Lista de Presentes</span>
           </button>
         </motion.div>
-      </div>
 
-      {/* Scroll Indicator */}
-      <motion.div
-        className="mt-auto mb-4 sm:mb-6 z-10 text-gray-400 hover:text-black dark:hover:text-white flex flex-col items-center gap-1 sm:gap-2 cursor-pointer transition-colors"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5, duration: 1 }}
-        onClick={() => document.getElementById('historia')?.scrollIntoView({ behavior: 'smooth' })}
-      >
-        <span className="text-[10px] uppercase tracking-widest font-sans font-medium text-gray-400">Deslize</span>
-        <div className="w-[1px] h-6 sm:h-8 bg-gradient-to-b from-gray-400 to-transparent animate-pulse"></div>
-      </motion.div>
+        {/* Scroll Indicator */}
+        <motion.div
+          className="text-slate-700 hover:text-black flex flex-col items-center gap-1 sm:gap-1.5 cursor-pointer transition-colors"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.2, duration: 1 }}
+          onClick={() => document.getElementById('historia')?.scrollIntoView({ behavior: 'smooth' })}
+        >
+          <span className="text-[10px] uppercase tracking-widest font-sans font-semibold text-slate-700">
+            Deslize
+          </span>
+          <div className="w-[1px] h-5 sm:h-7 bg-gradient-to-b from-slate-700 to-transparent animate-pulse" />
+        </motion.div>
+      </div>
     </section>
   );
 }
