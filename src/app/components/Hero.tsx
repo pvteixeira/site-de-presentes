@@ -1,9 +1,47 @@
 'use client';
 
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 
 export default function Hero() {
+  const [dateLabel, setDateLabel] = useState('09 de janeiro de 2027');
+
+  useEffect(() => {
+    const updateDateLabel = () => {
+      const params = new URLSearchParams(window.location.search);
+      const preview = params.get('celebrar');
+
+      if (preview === '1') {
+        setDateLabel('É hoje • 09 de janeiro de 2027');
+        return;
+      }
+      if (preview === '2') {
+        setDateLabel('Enfim casados • 09 de janeiro de 2027');
+        return;
+      }
+
+      const now = new Date();
+      const weddingDayStart = new Date('2027-01-09T00:00:00-03:00');
+      const afterWeddingStart = new Date('2027-01-10T00:00:00-03:00');
+
+      if (now >= afterWeddingStart) {
+        setDateLabel('Enfim casados • 09 de janeiro de 2027');
+      } else if (now >= weddingDayStart) {
+        setDateLabel('É hoje • 09 de janeiro de 2027');
+      } else {
+        setDateLabel('09 de janeiro de 2027');
+      }
+    };
+
+    const timer = setTimeout(updateDateLabel, 0);
+    const interval = setInterval(updateDateLabel, 60 * 1000);
+    return () => {
+      clearTimeout(timer);
+      clearInterval(interval);
+    };
+  }, []);
+
   return (
     <section
       id="inicio"
@@ -43,7 +81,7 @@ export default function Hero() {
           transition={{ duration: 1, delay: 0.45 }}
         >
           <p className="text-slate-700 uppercase tracking-[0.22em] sm:tracking-[0.28em] text-[11px] sm:text-xs md:text-sm font-sans font-medium drop-shadow-[0_1px_6px_rgba(255,255,255,0.9)]">
-            09 de janeiro de 2027
+            {dateLabel}
           </p>
         </motion.div>
       </div>
